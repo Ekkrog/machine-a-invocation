@@ -41,26 +41,25 @@ const creaturesData = [
 
 // Étape 3 — Réagir au clic (rappel événements)
 
-btnInvok.addEventListener("click", () => {
+btnInvok.addEventListener("click", (event) => {
     event.preventDefault();
 
-    const prenom   = document.getElementById('prenom').value
-    const creature = document.getElementById('creature').value
+    const prenom   = document.getElementById('prenom').value.trim()
+    const creature = document.getElementById('creature').value.trim()
 
 // Étape 4 — Invoquer la créature (rappel DOM)
 
-    if (prenom.length > 0 && creature !== "Choisir un familier" ) {
-        const creatureTrouvee = creaturesData.find(c => c.nom === creature)
+    const creatureTrouvee = creaturesData.find(c => c.nom === creature)
+
+    if (prenom.length > 0 && creatureTrouvee) {
         message.textContent = `${prenom}, ${creatureTrouvee.nom}, ${creatureTrouvee.description}`
-    
-    if (creatureTrouvee) {
         creatImage.src = creatureTrouvee.image;
-    }
+        creatImage.alt = creatureTrouvee.nom;
+
         formulaire.classList.add('cache')
         resultat.classList.remove('cache')
-        
-    }  else {
-        alert("Dumbass ! Choose a name and a creature before clicking on invokate");
+    } else {
+        alert("Choisis un pseudo et un familier avant de lancer l'invocation !");
     }
 });
 
